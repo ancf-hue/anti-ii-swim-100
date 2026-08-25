@@ -4,80 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ЗАПЛЫВ·100 — 3D плавание</title>
-<link rel="icon" type="image/x-icon" href="favicon.ico">
-<link rel="shortcut icon" href="favicon.ico">
+<link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏊</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#052232; --ink:#03161f; --aqua:#39e2cf; --sun:#ffd23f;
-  --coral:#ff5a4e; --paper:#f2fbfd;
-}
+:root{--navy:#052232;--ink:#03161f;--aqua:#39e2cf;--sun:#ffd23f;--coral:#ff5a4e;--paper:#f2fbfd}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden;background:#0a2a3a;touch-action:none;
-  font-family:Rubik,sans-serif;color:var(--paper);
-  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0a2a3a;touch-action:none;font-family:Rubik,sans-serif;color:var(--paper);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 canvas{display:block;position:fixed;inset:0}
-#vig{position:fixed;inset:0;pointer-events:none;z-index:4;
-  background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(3,20,30,.38) 100%)}
-#credit{position:fixed;right:10px;bottom:8px;z-index:6;pointer-events:none;
-  font-size:11px;letter-spacing:.08em;font-weight:500;color:rgba(240,251,253,.85);
-  text-shadow:0 1px 3px rgba(3,22,33,.85)}
-
-#logo{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:6;
-  width:58px;height:58px;border-radius:14px;pointer-events:none;
-  background:rgba(4,22,33,.55);
-  box-shadow:0 4px 16px rgba(0,10,16,.55),0 0 0 2px rgba(120,220,235,.4)}
-@media (max-width:640px){#logo{width:46px;height:46px;top:8px;border-radius:11px}}
-
+#vig{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(3,20,30,.38) 100%)}
+#credit{position:fixed;right:10px;bottom:8px;z-index:6;pointer-events:none;font-size:11px;letter-spacing:.08em;font-weight:500;color:rgba(240,251,253,.85);text-shadow:0 1px 3px rgba(3,22,33,.85)}
+#logo{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:6;width:58px;height:58px;border-radius:14px;pointer-events:none;background:rgba(4,22,33,.55);box-shadow:0 4px 16px rgba(0,10,16,.55),0 0 0 2px rgba(120,220,235,.4)}
+@media(max-width:640px){#logo{width:46px;height:46px;top:8px;border-radius:11px}}
 #hud{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .6s}
 #hud.on{opacity:1}
-.chip{background:linear-gradient(180deg,rgba(7,36,52,.92),rgba(4,22,33,.86));
-  border:1px solid rgba(120,220,235,.25);border-left:4px solid var(--aqua);
-  padding:8px 14px;transform:skewX(-8deg);box-shadow:0 4px 14px rgba(0,10,16,.4)}
+.chip{background:linear-gradient(180deg,rgba(7,36,52,.92),rgba(4,22,33,.86));border:1px solid rgba(120,220,235,.25);border-left:4px solid var(--aqua);padding:8px 14px;transform:skewX(-8deg);box-shadow:0 4px 14px rgba(0,10,16,.4)}
 .chip>*{display:inline-block;transform:skewX(8deg)}
 .lbl{display:block;font-size:10px;letter-spacing:.2em;color:var(--aqua);font-weight:700}
-#topbar{position:absolute;top:0;left:0;right:0;display:flex;gap:10px;
-  justify-content:space-between;align-items:flex-start;padding:14px}
+#topbar{position:absolute;top:0;left:0;right:0;display:flex;gap:10px;justify-content:space-between;align-items:flex-start;padding:14px}
 #time{font-family:'Russo One';font-size:clamp(20px,4.5vw,30px);letter-spacing:.03em;min-width:5.4ch}
 #speedChip{border-left-color:var(--coral);text-align:right}
 #speed{font-family:'Russo One';font-size:clamp(18px,4vw,26px)}
 .unit{font-size:11px;opacity:.75;margin-left:3px}
 #sbar{display:block;width:96px;height:5px;background:rgba(255,255,255,.15);margin-top:5px}
 #sbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--aqua),var(--sun))}
-#bottombar{position:absolute;bottom:0;left:0;right:0;display:flex;gap:10px;
-  justify-content:space-between;align-items:flex-end;padding:16px}
+#bottombar{position:absolute;bottom:0;left:0;right:0;display:flex;gap:10px;justify-content:space-between;align-items:flex-end;padding:16px}
 .small{font-family:'Russo One';font-size:clamp(13px,2.6vw,17px)}
 .small b{color:var(--sun)}
-#hint{font-family:'Russo One';font-size:clamp(14px,3.2vw,19px);color:var(--ink);
-  background:var(--sun);padding:10px 22px;transform:skewX(-8deg);
-  box-shadow:0 6px 0 rgba(150,110,10,.55)}
+#hint{font-family:'Russo One';font-size:clamp(14px,3.2vw,19px);color:var(--ink);background:var(--sun);padding:10px 22px;transform:skewX(-8deg);box-shadow:0 6px 0 rgba(150,110,10,.55)}
 #hint span{display:inline-block;transform:skewX(8deg)}
 #hint.beat{animation:beat .22s ease-out}
 @keyframes beat{0%{transform:skewX(-8deg) scale(1.18)}100%{transform:skewX(-8deg) scale(1)}}
-.key{display:inline-block;background:#0d3a4f;border:1px solid #2b6d86;border-bottom:3px solid var(--aqua);
-  border-radius:6px;padding:1px 9px;font-size:.85em;margin:0 2px}
-@media (pointer:coarse){.only-key{display:none}}
-@media (pointer:fine){.only-touch{display:none}}
-@media (max-width:640px){#rateChip{display:none}}
-
+.key{display:inline-block;background:#0d3a4f;border:1px solid #2b6d86;border-bottom:3px solid var(--aqua);border-radius:6px;padding:1px 9px;font-size:.85em;margin:0 2px}
+@media(pointer:coarse){.only-key{display:none}}
+@media(pointer:fine){.only-touch{display:none}}
+@media(max-width:640px){#rateChip{display:none}}
 #cd,#finFlash{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;pointer-events:none}
-#cd span{font-family:'Russo One';font-size:clamp(58px,15vw,150px);color:#fff;opacity:0;
-  text-shadow:0 4px 0 rgba(5,34,50,.55),0 0 34px rgba(57,226,207,.65)}
-#finFlash span{font-family:'Russo One';font-size:clamp(60px,16vw,160px);color:var(--sun);opacity:0;
-  text-shadow:0 5px 0 rgba(5,34,50,.6),0 0 44px rgba(255,210,63,.85)}
+#cd span{font-family:'Russo One';font-size:clamp(58px,15vw,150px);color:#fff;opacity:0;text-shadow:0 4px 0 rgba(5,34,50,.55),0 0 34px rgba(57,226,207,.65)}
+#finFlash span{font-family:'Russo One';font-size:clamp(60px,16vw,160px);color:var(--sun);opacity:0;text-shadow:0 5px 0 rgba(5,34,50,.6),0 0 44px rgba(255,210,63,.85)}
 #cd span.pop,#finFlash span.pop{animation:bigpop 1s ease-out forwards}
 #finFlash span.pop{animation-duration:1.3s}
 @keyframes bigpop{0%{opacity:0;transform:scale(2.2)}18%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.9)}}
-
 .ovl{position:fixed;inset:0;z-index:10;transition:opacity .5s;pointer-events:auto}
 .ovl.hide{opacity:0;pointer-events:none}
-#menu{background:linear-gradient(105deg,rgba(3,20,30,.78) 0%,rgba(3,20,30,.25) 55%,transparent 75%);
-  display:flex;align-items:flex-end;overflow-y:auto;padding:20px 0}
-#panel{margin:0 0 4vh 4vw;max-width:470px;width:min(470px,92vw);
-  background:linear-gradient(180deg,rgba(7,36,52,.94),rgba(4,22,33,.94));
-  border-top:6px solid var(--aqua);padding:26px 28px 28px;transform:skewX(-2deg);
-  box-shadow:0 20px 50px rgba(0,8,14,.55)}
+#menu{background:linear-gradient(105deg,rgba(3,20,30,.78) 0%,rgba(3,20,30,.25) 55%,transparent 75%);display:flex;align-items:flex-end;overflow-y:auto;padding:20px 0}
+#panel{margin:0 0 4vh 4vw;max-width:470px;width:min(470px,92vw);background:linear-gradient(180deg,rgba(7,36,52,.94),rgba(4,22,33,.94));border-top:6px solid var(--aqua);padding:26px 28px 28px;transform:skewX(-2deg);box-shadow:0 20px 50px rgba(0,8,14,.55)}
 #panel>*{transform:skewX(2deg)}
 h1{font-family:'Russo One';font-size:clamp(34px,7vw,52px);line-height:.95}
 h1 em{font-style:normal;color:var(--sun)}
@@ -85,33 +56,18 @@ h1 em{font-style:normal;color:var(--sun)}
 .rules{list-style:none;font-size:14px;line-height:1.8;margin-bottom:16px}
 .rules b{color:var(--sun)}
 .diffRow{display:flex;gap:8px;margin-bottom:18px}
-.dBtn{flex:1;font-size:13px;padding:10px 4px;background:rgba(255,255,255,.08);color:var(--paper);
-  box-shadow:none;border:1px solid rgba(120,220,235,.35)}
-.dBtn.sel{background:var(--aqua);color:var(--ink);border-color:var(--aqua);
-  box-shadow:0 4px 0 rgba(10,90,85,.7)}
-button{pointer-events:auto;cursor:pointer;font-family:'Russo One';font-size:19px;color:var(--ink);
-  background:var(--sun);border:none;padding:14px 34px;transform:skewX(-8deg);
-  box-shadow:0 6px 0 #b98f14,0 12px 24px rgba(0,8,14,.5);transition:transform .12s,box-shadow .12s}
+.dBtn{flex:1;font-size:13px;padding:10px 4px;background:rgba(255,255,255,.08);color:var(--paper);box-shadow:none;border:1px solid rgba(120,220,235,.35)}
+.dBtn.sel{background:var(--aqua);color:var(--ink);border-color:var(--aqua);box-shadow:0 4px 0 rgba(10,90,85,.7)}
+button{pointer-events:auto;cursor:pointer;font-family:'Russo One';font-size:19px;color:var(--ink);background:var(--sun);border:none;padding:14px 34px;transform:skewX(-8deg);box-shadow:0 6px 0 #b98f14,0 12px 24px rgba(0,8,14,.5);transition:transform .12s,box-shadow .12s}
 button span{display:inline-block;transform:skewX(8deg)}
 button:hover{transform:skewX(-8deg) translateY(-2px)}
 button:active{transform:skewX(-8deg) translateY(3px);box-shadow:0 2px 0 #b98f14}
-
-#support{margin-top:18px;padding:16px 18px 14px;border-radius:4px;
-  background:linear-gradient(180deg,rgba(255,210,63,.06),rgba(57,226,207,.04));
-  border:1px dashed rgba(255,210,63,.45);
-  border-left:4px solid var(--sun);
-  font-size:13px;line-height:1.55;color:#dbeef3}
-#support h3{font-family:'Russo One';font-size:15px;color:var(--sun);
-  letter-spacing:.04em;margin-bottom:6px}
+#support{margin-top:18px;padding:16px 18px 14px;border-radius:4px;background:linear-gradient(180deg,rgba(255,210,63,.06),rgba(57,226,207,.04));border:1px dashed rgba(255,210,63,.45);border-left:4px solid var(--sun);font-size:13px;line-height:1.55;color:#dbeef3}
+#support h3{font-family:'Russo One';font-size:15px;color:var(--sun);letter-spacing:.04em;margin-bottom:6px}
 #support p{margin-bottom:6px}
-#support .phoneBox{margin:10px 0 8px;padding:10px 12px;border-radius:4px;
-  background:rgba(3,22,33,.55);border:1px solid rgba(120,220,235,.25);
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#support .phoneNum{font-family:'Russo One';font-size:18px;color:#fff;letter-spacing:.04em;
-  word-break:break-all}
-#support .copyBtn{pointer-events:auto;cursor:pointer;font-family:'Russo One';font-size:12px;
-  color:var(--ink);background:var(--aqua);border:none;padding:8px 14px;transform:none;
-  box-shadow:0 3px 0 rgba(10,90,85,.6);border-radius:3px;transition:transform .12s,box-shadow .12s}
+#support .phoneBox{margin:10px 0 8px;padding:10px 12px;border-radius:4px;background:rgba(3,22,33,.55);border:1px solid rgba(120,220,235,.25);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#support .phoneNum{font-family:'Russo One';font-size:18px;color:#fff;letter-spacing:.04em;word-break:break-all}
+#support .copyBtn{pointer-events:auto;cursor:pointer;font-family:'Russo One';font-size:12px;color:var(--ink);background:var(--aqua);border:none;padding:8px 14px;transform:none;box-shadow:0 3px 0 rgba(10,90,85,.6);border-radius:3px;transition:transform .12s,box-shadow .12s}
 #support .copyBtn:hover{transform:translateY(-1px)}
 #support .copyBtn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(10,90,85,.6)}
 #support .copyBtn.ok{background:var(--sun)}
@@ -120,22 +76,15 @@ button:active{transform:skewX(-8deg) translateY(3px);box-shadow:0 2px 0 #b98f14}
 #support .cat{margin-top:10px;font-size:12px;opacity:.9}
 #support a{color:var(--aqua);text-decoration:none;font-weight:700;word-break:break-all}
 #support a:hover{text-decoration:underline}
-
-#finish{background:rgba(3,18,27,.6);display:flex;align-items:flex-start;justify-content:center;
-  padding-top:9vh;backdrop-filter:blur(2px)}
-#fPanel{max-width:480px;width:min(480px,92vw);text-align:center;
-  background:linear-gradient(180deg,rgba(7,36,52,.96),rgba(4,22,33,.96));
-  border-top:6px solid var(--sun);padding:26px 26px 28px;transform:skewX(-2deg);
-  box-shadow:0 20px 60px rgba(0,8,14,.6)}
+#finish{background:rgba(3,18,27,.6);display:flex;align-items:flex-start;justify-content:center;padding-top:9vh;backdrop-filter:blur(2px)}
+#fPanel{max-width:480px;width:min(480px,92vw);text-align:center;background:linear-gradient(180deg,rgba(7,36,52,.96),rgba(4,22,33,.96));border-top:6px solid var(--sun);padding:26px 26px 28px;transform:skewX(-2deg);box-shadow:0 20px 60px rgba(0,8,14,.6)}
 #fPanel>*{transform:skewX(2deg)}
 #fTitle{font-family:'Russo One';font-size:clamp(24px,5.5vw,36px);letter-spacing:.06em;color:var(--sun)}
-#fTime{font-family:'Russo One';font-size:clamp(40px,9vw,58px);color:var(--aqua);margin:4px 0 2px;
-  text-shadow:0 0 26px rgba(57,226,207,.5)}
+#fTime{font-family:'Russo One';font-size:clamp(40px,9vw,58px);color:var(--aqua);margin:4px 0 2px;text-shadow:0 0 26px rgba(57,226,207,.5)}
 #fPlace{font-family:'Russo One';font-size:clamp(17px,4.5vw,23px);color:var(--sun);margin-bottom:8px;min-height:1.3em}
 #fWinner{margin:0 0 10px;font-weight:700;font-size:15px;letter-spacing:.05em}
 #fRows{margin:4px 0 14px;text-align:left}
-.fRow{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;
-  background:rgba(255,255,255,.05);border-left:3px solid transparent;transform:skewX(-4deg)}
+.fRow{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;background:rgba(255,255,255,.05);border-left:3px solid transparent;transform:skewX(-4deg)}
 .fRow>*{transform:skewX(4deg)}
 .fRow.you{background:rgba(255,210,63,.13);border-left-color:var(--sun)}
 .fPos{font-size:18px;width:32px;text-align:center}
@@ -146,26 +95,16 @@ button:active{transform:skewX(-8deg) translateY(3px);box-shadow:0 2px 0 #b98f14}
 #fBest.rec{color:var(--sun);font-weight:700;letter-spacing:.08em}
 #fStats{font-size:13px;opacity:.65;margin-bottom:8px}
 #fNext{font-size:12.5px;color:var(--aqua);margin-bottom:18px}
-#sndBtn{position:fixed;right:14px;top:84px;z-index:12;width:42px;height:42px;padding:0;
-  font-size:18px;background:rgba(7,36,52,.9);color:var(--paper);
-  box-shadow:0 3px 0 rgba(0,10,16,.6);border:1px solid rgba(120,220,235,.3)}
-#camHint{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:6;
-  background:rgba(7,36,52,.75);border:1px solid rgba(120,220,235,.25);
-  padding:6px 18px;border-radius:20px;font-size:12px;color:var(--aqua);
-  pointer-events:none;opacity:0;transition:opacity .8s;backdrop-filter:blur(4px);
-  letter-spacing:.06em}
+#sndBtn{position:fixed;right:14px;top:84px;z-index:12;width:42px;height:42px;padding:0;font-size:18px;background:rgba(7,36,52,.9);color:var(--paper);box-shadow:0 3px 0 rgba(0,10,16,.6);border:1px solid rgba(120,220,235,.3)}
+#camHint{position:fixed;left:50%;top:80px;transform:translateX(-50%);z-index:6;background:rgba(7,36,52,.75);border:1px solid rgba(120,220,235,.25);padding:6px 18px;border-radius:20px;font-size:12px;color:var(--aqua);pointer-events:none;opacity:0;transition:opacity .8s;backdrop-filter:blur(4px);letter-spacing:.06em}
 #camHint.show{opacity:1}
-@media (max-width:640px){
-  #panel{margin:0 4vw 4vh}
-  #support .phoneNum{font-size:16px}
-  #camHint{top:70px;font-size:10px;padding:4px 14px}
-}
+@media(max-width:640px){#panel{margin:0 4vw 4vh}#support .phoneNum{font-size:16px}#camHint{top:70px;font-size:10px;padding:4px 14px}}
 </style>
 </head>
 <body>
 <div id="vig"></div>
 <div id="credit">🏊 ЗАПЛЫВ·100 — HTML5 3D ИГРА</div>
-<img id="logo" src="favicon.ico" alt="" onerror="this.style.display='none'">
+<div id="logo">🏊</div>
 
 <div id="hud">
   <div id="topbar">
@@ -200,18 +139,15 @@ button:active{transform:skewX(-8deg) translateY(3px);box-shadow:0 2px 0 #b98f14}
       <button class="dBtn" data-d="hard"><span>СЛОЖНЫЙ</span></button>
     </div>
     <button id="startBtn"><span>▶ НА СТАРТ</span></button>
-
     <div id="support">
       <h3>🤝 ПОДДЕРЖАТЬ ПРОЕКТ 💙</h3>
       <p>Приложение бесплатное. Было и останется.</p>
       <p>Если проект помог вам или вашим близким — можете поддержать разработку добровольным переводом.</p>
-
       <div class="phoneBox">
         <span class="phoneNum" id="phoneNum">📱 8-920-227-56-76</span>
         <button class="copyBtn" id="copyBtn">📋 Копировать номер</button>
       </div>
       <p class="note">✅ Деньги придут мгновенно. Без комиссии. Безопасно.</p>
-
       <p class="thanks">❤️ Спасибо за поддержку!</p>
       <p class="cat">🌟 👉 <a href="https://ancf-hue.github.io/" target="_blank" rel="noopener">https://ancf-hue.github.io/</a><br>Каталог бесплатных офлайн-приложений Anti-AI Shield.</p>
     </div>
@@ -235,14 +171,16 @@ button:active{transform:skewX(-8deg) translateY(3px);box-shadow:0 2px 0 #b98f14}
 <button id="sndBtn">🔊</button>
 <div id="camHint">🔄 ПЕРЕТАЩИТЕ ДЛЯ ВРАЩЕНИЯ КАМЕРЫ</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- ===== ИЗМЕНЁННАЯ ССЫЛКА НА THREE.JS (jsdelivr) ===== -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+
 <script>
 'use strict';
 const RACE=100, MAXV=7.5, DRAG=1.1, IMP=1.55;
 let state='menu', raceTime=0, T=0, orbitA=0.6, strokeTimes=[];
 let resultsShown=false, resTimer=0;
 
-// ===== УПРАВЛЕНИЕ КАМЕРОЙ =====
+// ===== CAMERA CONTROLS =====
 let camTheta = 0;
 let camPhi = 0.35;
 let camRadius = 12;
@@ -251,52 +189,48 @@ let prevMouseX = 0, prevMouseY = 0;
 let prevTouchX = 0, prevTouchY = 0;
 let isTouchDragging = false;
 
-const camMinPhi = 0.15;
-const camMaxPhi = 1.1;
-const camMinRadius = 5;
-const camMaxRadius = 25;
+const camMinPhi = 0.15, camMaxPhi = 1.1;
+const camMinRadius = 5, camMaxRadius = 25;
 const camTarget = new THREE.Vector3(0, 0.3, 50);
 
 function updateCameraPosition() {
   const clampedPhi = Math.max(camMinPhi, Math.min(camMaxPhi, camPhi));
   camPhi = clampedPhi;
-  
   const x = camRadius * Math.sin(camTheta) * Math.cos(camPhi);
   const y = camRadius * Math.sin(camPhi);
   const z = camRadius * Math.cos(camTheta) * Math.cos(camPhi) + camTarget.z;
-  
   camera.position.set(x, y, z);
   camera.lookAt(camTarget);
 }
 
 const DIFFS={
   easy:{name:'ЛЁГКИЙ', int:.65, imp:2.0, rubber:22},
-  mid: {name:'СРЕДНИЙ',int:.56, imp:2.4, rubber:13},
-  hard:{name:'СЛОЖНЫЙ',int:.51, imp:2.6, rubber:5},
+  mid: {name:'СРЕДНИЙ', int:.56, imp:2.4, rubber:13},
+  hard:{name:'СЛОЖНЫЙ', int:.51, imp:2.6, rubber:5},
 };
 let diff=localStorage.getItem('swim100_diff')||'mid';
-if(!DIFFS[diff])diff='mid';
+if(!DIFFS[diff]) diff='mid';
 let races=parseInt(localStorage.getItem('swim100_races')||'0',10)||0;
-const aiMul=()=>Math.min(1.25,1+races*0.04);
+const aiMul=()=>Math.min(1.25, 1 + races * 0.04);
 
 const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputEncoding=THREE.sRGBEncoding;
 document.body.appendChild(renderer.domElement);
 
 const scene=new THREE.Scene();
-scene.fog=new THREE.Fog(0xdff3f9,55,210);
-const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,0.1,600);
+scene.fog=new THREE.Fog(0xdff3f9, 55, 210);
+const camera=new THREE.PerspectiveCamera(62, innerWidth/innerHeight, 0.1, 600);
 camera.fov=62; camera.updateProjectionMatrix();
 
-scene.add(new THREE.HemisphereLight(0xcfeeff,0x2a7d8c,0.95));
-const sun=new THREE.DirectionalLight(0xfff3d6,1.15);
+scene.add(new THREE.HemisphereLight(0xcfeeff, 0x2a7d8c, 0.95));
+const sun=new THREE.DirectionalLight(0xfff3d6, 1.15);
 sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);
-Object.assign(sun.shadow.camera,{left:-18,right:18,top:18,bottom:-18,near:1,far:90});
+sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, {left:-18, right:18, top:18, bottom:-18, near:1, far:90});
 sun.shadow.bias=-0.0004;
 scene.add(sun); scene.add(sun.target);
 
@@ -309,6 +243,7 @@ const tileTex=canvasTex(256,256,(x,w,h)=>{
   x.fillStyle='#12466b';x.fillRect(w/2-13,0,26,h);
   x.fillStyle='#0b3253';x.fillRect(w/2-13,0,3,h);x.fillRect(w/2+10,0,3,h);});
 tileTex.wrapS=tileTex.wrapT=THREE.RepeatWrapping; tileTex.repeat.set(5,34);
+
 const skyTex=canvasTex(512,512,(x,w,h)=>{
   const g=x.createLinearGradient(0,0,0,h);
   g.addColorStop(0,'#2e7fc4');g.addColorStop(.45,'#79c3e8');g.addColorStop(.72,'#cdeef7');
@@ -317,66 +252,71 @@ const skyTex=canvasTex(512,512,(x,w,h)=>{
   const s=x.createRadialGradient(w*.66,h*.3,10,w*.66,h*.3,w*.3);
   s.addColorStop(0,'rgba(255,246,214,.95)');s.addColorStop(1,'rgba(255,246,214,0)');
   x.fillStyle=s;x.fillRect(0,0,w,h);});
+
 const dotTex=canvasTex(64,64,(x,w,h)=>{
   const g=x.createRadialGradient(32,32,2,32,32,30);
   g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');
   x.fillStyle=g;x.fillRect(0,0,w,h);});
 
 const dome=new THREE.Mesh(new THREE.SphereGeometry(300,24,14),
-  new THREE.MeshBasicMaterial({map:skyTex,side:THREE.BackSide,fog:false,depthWrite:false}));
+  new THREE.MeshBasicMaterial({map:skyTex, side:THREE.BackSide, fog:false, depthWrite:false}));
 dome.position.z=50; scene.add(dome);
-const sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,transparent:true,depthWrite:false,fog:false,opacity:.9}));
+
+const sunGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex, transparent:true, depthWrite:false, fog:false, opacity:.9}));
 sunGlow.scale.set(90,90,1); sunGlow.position.set(115,125,-30); scene.add(sunGlow);
 
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(15,102),
-  new THREE.MeshStandardMaterial({map:tileTex,roughness:.85}));
+  new THREE.MeshStandardMaterial({map:tileTex, roughness:.85}));
 floor.rotation.x=-Math.PI/2; floor.position.set(0,-2,50); floor.receiveShadow=true; scene.add(floor);
-const wallMat=new THREE.MeshStandardMaterial({color:0x9fdde6,roughness:.7});
+
+const wallMat=new THREE.MeshStandardMaterial({color:0x9fdde6, roughness:.7});
 [[-7.65,0],[7.65,0]].forEach(p=>{
-  const w=new THREE.Mesh(new THREE.BoxGeometry(.3,2.4,103),wallMat);
+  const w=new THREE.Mesh(new THREE.BoxGeometry(.3,2.4,103), wallMat);
   w.position.set(p[0],-0.8,50); scene.add(w);});
 [[-1],[101]].forEach(p=>{
-  const w=new THREE.Mesh(new THREE.BoxGeometry(15.6,2.4,.3),wallMat);
+  const w=new THREE.Mesh(new THREE.BoxGeometry(15.6,2.4,.3), wallMat);
   w.position.set(0,-0.8,p[0]); scene.add(w);});
+
 const pad=new THREE.Mesh(new THREE.BoxGeometry(15,.9,.16),
-  new THREE.MeshStandardMaterial({color:0xffd23f,roughness:.5}));
+  new THREE.MeshStandardMaterial({color:0xffd23f, roughness:.5}));
 pad.position.set(0,-0.05,100.7); scene.add(pad);
-const tMat=new THREE.MeshStandardMaterial({color:0x12466b,roughness:.8});
+
+const tMat=new THREE.MeshStandardMaterial({color:0x12466b, roughness:.8});
 for(const cx of [-6,-3,0,3,6]) for(const cz of [2,98]){
-  const t=new THREE.Mesh(new THREE.BoxGeometry(.3,.02,1.6),tMat);
+  const t=new THREE.Mesh(new THREE.BoxGeometry(.3,.02,1.6), tMat);
   t.position.set(cx,-1.98,cz); scene.add(t);}
 
 const waterGeo=new THREE.PlaneGeometry(15.04,103,30,110);
-const water=new THREE.Mesh(waterGeo,new THREE.MeshPhongMaterial({
-  color:0x1e93b8,transparent:true,opacity:.58,shininess:160,specular:0xbfefff,depthWrite:false}));
+const water=new THREE.Mesh(waterGeo, new THREE.MeshPhongMaterial({
+  color:0x1e93b8, transparent:true, opacity:.58, shininess:160, specular:0xbfefff, depthWrite:false}));
 water.rotation.x=-Math.PI/2; water.position.set(0,0,50); water.renderOrder=10; scene.add(water);
 const wPos=waterGeo.attributes.position;
 
-const copMat=new THREE.MeshStandardMaterial({color:0xf4ead2,roughness:.9});
-const decMat=new THREE.MeshStandardMaterial({color:0xead9bd,roughness:.95});
+const copMat=new THREE.MeshStandardMaterial({color:0xf4ead2, roughness:.9});
+const decMat=new THREE.MeshStandardMaterial({color:0xead9bd, roughness:.95});
 [[-8.15,0],[8.15,0]].forEach(p=>{
-  const c=new THREE.Mesh(new THREE.BoxGeometry(1.3,.34,104),copMat);
+  const c=new THREE.Mesh(new THREE.BoxGeometry(1.3,.34,104), copMat);
   c.position.set(p[0],.15,50); c.receiveShadow=true; scene.add(c);});
 [[0,-2.5,41,3],[0,102.5,41,3]].forEach(p=>{
-  const c=new THREE.Mesh(new THREE.BoxGeometry(p[2],.34,p[3]),copMat);
+  const c=new THREE.Mesh(new THREE.BoxGeometry(p[2],.34,p[3]), copMat);
   c.position.set(p[0],.15,p[1]); scene.add(c);});
 [[-15.5,50,14,140],[15.5,50,14,140],[0,-11,45,20],[0,112,45,20]].forEach(p=>{
-  const d=new THREE.Mesh(new THREE.PlaneGeometry(p[2],p[3]),decMat);
+  const d=new THREE.Mesh(new THREE.PlaneGeometry(p[2],p[3]), decMat);
   d.rotation.x=-Math.PI/2; d.position.set(p[0],.18,p[1]); d.receiveShadow=true; scene.add(d);});
 
 {
   const geo=new THREE.SphereGeometry(.1,8,6); geo.scale(1,.68,1);
-  const red=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0xff4b3e,roughness:.5}),780);
-  const wht=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:0xfdfdfd,roughness:.5}),780);
-  const d=new THREE.Object3D(); let ri=0,wi=0;
+  const red=new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({color:0xff4b3e, roughness:.5}), 780);
+  const wht=new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({color:0xfdfdfd, roughness:.5}), 780);
+  const d=new THREE.Object3D(); let ri=0, wi=0;
   for(const rx of [-7.5,-4.5,-1.5,1.5,4.5,7.5]){
     let i=0;
-    for(let z=-0.5;z<=100.8;z+=.45,i++){
+    for(let z=-0.5; z<=100.8; z+=.45, i++){
       d.position.set(rx,.02,z); d.updateMatrix();
-      if(i%2) red.setMatrixAt(ri++,d.matrix); else wht.setMatrixAt(wi++,d.matrix);
+      if(i%2) red.setMatrixAt(ri++, d.matrix); else wht.setMatrixAt(wi++, d.matrix);
     }
   }
-  red.count=ri; wht.count=wi; scene.add(red,wht);
+  red.count=ri; wht.count=wi; scene.add(red, wht);
 }
 
 {
@@ -386,19 +326,18 @@ const decMat=new THREE.MeshStandardMaterial({color:0xead9bd,roughness:.95});
   const shape=new THREE.Shape(); shape.moveTo(-.18,0); shape.lineTo(.18,0); shape.lineTo(0,-.45);
   const fGeo=new THREE.ShapeGeometry(shape);
   for(let i=0;i<15;i++){
-    const f=new THREE.Mesh(fGeo,new THREE.MeshBasicMaterial({
-      color:i%2?0xffd23f:0xff5a4e,side:THREE.DoubleSide}));
+    const f=new THREE.Mesh(fGeo, new THREE.MeshBasicMaterial({color:i%2?0xffd23f:0xff5a4e, side:THREE.DoubleSide}));
     f.position.set(-7+i,2.33,95); scene.add(f);
   }
   for(const px of [-7.95,7.95]){
-    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.5,8),copMat);
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.5,8), copMat);
     pole.position.set(px,1.4,95); pole.castShadow=true; scene.add(pole);
   }
 }
 
-const navyMat=new THREE.MeshStandardMaterial({color:0x0d3a4f,roughness:.6});
+const navyMat=new THREE.MeshStandardMaterial({color:0x0d3a4f, roughness:.6});
 for(const px of [-3,0,3]){
-  const b=new THREE.Mesh(new THREE.BoxGeometry(1.3,.55,1.1),navyMat);
+  const b=new THREE.Mesh(new THREE.BoxGeometry(1.3,.55,1.1), navyMat);
   b.position.set(px,.45,-4); b.castShadow=true; scene.add(b);
   const top=new THREE.Mesh(new THREE.BoxGeometry(1.3,.06,1.1),
     new THREE.MeshStandardMaterial({color:0xffd23f}));
@@ -409,7 +348,7 @@ for(const px of [-3,0,3]){
     new THREE.MeshStandardMaterial({color:0xeeeeee}));
   pole.position.set(u[0],1.28,u[1]); scene.add(pole);
   const cup=new THREE.Mesh(new THREE.ConeGeometry(1.6,.6,9),
-    new THREE.MeshStandardMaterial({color:u[2],roughness:.6}));
+    new THREE.MeshStandardMaterial({color:u[2], roughness:.6}));
   cup.position.set(u[0],2.5,u[1]); cup.castShadow=true; scene.add(cup);
 });
 [[-16,20],[16.5,45],[-15.5,75],[15.5,90],[16,8]].forEach(t=>{
@@ -417,66 +356,67 @@ for(const px of [-3,0,3]){
     new THREE.MeshStandardMaterial({color:0x8a5a33}));
   trunk.position.set(t[0],1,t[1]); trunk.castShadow=true; scene.add(trunk);
   const cr=new THREE.Mesh(new THREE.SphereGeometry(1.3,10,8),
-    new THREE.MeshStandardMaterial({color:0x3f9d63,roughness:.9}));
+    new THREE.MeshStandardMaterial({color:0x3f9d63, roughness:.9}));
   cr.position.set(t[0],2.5,t[1]); cr.scale.y=.85; cr.castShadow=true; scene.add(cr);
 });
 
-const eyeWhiteM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.25});
-const pupilM=new THREE.MeshStandardMaterial({color:0x101820,roughness:.3});
-const gogM=new THREE.MeshStandardMaterial({color:0x16323f,roughness:.4});
-const mouthM=new THREE.MeshStandardMaterial({color:0x8c3b34,roughness:.5});
+const eyeWhiteM=new THREE.MeshStandardMaterial({color:0xffffff, roughness:.25});
+const pupilM=new THREE.MeshStandardMaterial({color:0x101820, roughness:.3});
+const gogM=new THREE.MeshStandardMaterial({color:0x16323f, roughness:.4});
+const mouthM=new THREE.MeshStandardMaterial({color:0x8c3b34, roughness:.5});
 
-function makeSwimmer(suit,cap,skin){
+function makeSwimmer(suit, cap, skin){
   const root=new THREE.Group(), body=new THREE.Group(); root.add(body);
-  const sm=new THREE.MeshStandardMaterial({color:skin,roughness:.55});
-  const su=new THREE.MeshStandardMaterial({color:suit,roughness:.5});
-  const cm=new THREE.MeshStandardMaterial({color:cap,roughness:.4});
+  const sm=new THREE.MeshStandardMaterial({color:skin, roughness:.55});
+  const su=new THREE.MeshStandardMaterial({color:suit, roughness:.5});
+  const cm=new THREE.MeshStandardMaterial({color:cap, roughness:.4});
   const add=(geo,mat,p,s)=>{const m=new THREE.Mesh(geo,mat);
     if(p)m.position.set(...p); if(s)m.scale.set(...s); m.castShadow=true; body.add(m); return m;};
-  add(new THREE.SphereGeometry(.5,18,14),sm,[0,-.14,0],[.72,.5,1.55]);
-  add(new THREE.SphereGeometry(.5,14,10),su,[0,-.16,-.62],[.74,.5,.72]);
-  const head=add(new THREE.SphereGeometry(.24,16,12),sm,[0,-.02,1.15]);
-  add(new THREE.SphereGeometry(.25,16,12),cm,[0,.01,1.1],[1,.92,1.05]);
-  const band=new THREE.Mesh(new THREE.TorusGeometry(.25,.02,6,22),gogM);
+  add(new THREE.SphereGeometry(.5,18,14), sm, [0,-.14,0], [.72,.5,1.55]);
+  add(new THREE.SphereGeometry(.5,14,10), su, [0,-.16,-.62], [.74,.5,.72]);
+  const head=add(new THREE.SphereGeometry(.24,16,12), sm, [0,-.02,1.15]);
+  add(new THREE.SphereGeometry(.25,16,12), cm, [0,.01,1.1], [1,.92,1.05]);
+  const band=new THREE.Mesh(new THREE.TorusGeometry(.25,.02,6,22), gogM);
   band.rotation.x=Math.PI/2; band.position.set(0,.03,1.13); body.add(band);
   const face=new THREE.Group(); head.add(face);
   const eyes=[];
   for(const sx of [-1,1]){
     const eg=new THREE.Group(); eg.position.set(sx*.085,.05,.2); face.add(eg);
-    eg.add(new THREE.Mesh(new THREE.SphereGeometry(.052,12,10),eyeWhiteM));
-    const p=new THREE.Mesh(new THREE.SphereGeometry(.026,10,8),pupilM);
+    eg.add(new THREE.Mesh(new THREE.SphereGeometry(.052,12,10), eyeWhiteM));
+    const p=new THREE.Mesh(new THREE.SphereGeometry(.026,10,8), pupilM);
     p.position.z=.038; eg.add(p);
-    const rim=new THREE.Mesh(new THREE.TorusGeometry(.062,.012,8,18),gogM);
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(.062,.012,8,18), gogM);
     rim.position.z=.012; eg.add(rim);
     eyes.push(eg);
   }
-  const bar=new THREE.Mesh(new THREE.BoxGeometry(.07,.02,.02),gogM);
+  const bar=new THREE.Mesh(new THREE.BoxGeometry(.07,.02,.02), gogM);
   bar.position.set(0,.05,.215); face.add(bar);
-  // РОТ УВЕЛИЧЕН В 2 РАЗА
-  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.11,.024,6,14,Math.PI),mouthM);
+  const mouth=new THREE.Mesh(new THREE.TorusGeometry(.11,.024,6,14,Math.PI), mouthM);
   mouth.rotation.z=Math.PI; mouth.position.set(0,-.07,.215); face.add(mouth);
   function arm(sx){const g=new THREE.Group(); g.position.set(sx*.42,-.02,.55); body.add(g);
-    const a=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,.92,10),sm);
+    const a=new THREE.Mesh(new THREE.CylinderGeometry(.055,.07,.92,10), sm);
     a.rotation.x=Math.PI/2; a.position.z=.45; a.castShadow=true; g.add(a);
-    const h=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),sm);
+    const h=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8), sm);
     h.scale.set(1,.55,1.4); h.position.z=.97; h.castShadow=true; g.add(h); return g;}
   function leg(sx){const g=new THREE.Group(); g.position.set(sx*.16,-.16,-.95); body.add(g);
-    const l=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,.92,10),sm);
+    const l=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,.92,10), sm);
     l.rotation.x=Math.PI/2; l.position.z=-.42; l.castShadow=true; g.add(l);
-    const f=new THREE.Mesh(new THREE.BoxGeometry(.09,.05,.24),sm);
+    const f=new THREE.Mesh(new THREE.BoxGeometry(.09,.05,.24), sm);
     f.position.set(0,-.02,-.95); f.castShadow=true; g.add(f); return g;}
-  return {root,body,head,eyes,blink:2+Math.random()*3,
-    armL:arm(1),armR:arm(-1),legL:leg(1),legR:leg(-1),
-    phase:.45,targetPhase:.45,kickT:Math.random()*9,speed:0,fin:false,finTime:0,
-    strokes:0,nextStroke:0,laneX:0,skill:1,intF:1};
+  return {root,body,head,eyes, blink:2+Math.random()*3,
+    armL:arm(1), armR:arm(-1), legL:leg(1), legR:leg(-1),
+    phase:.45, targetPhase:.45, kickT:Math.random()*9, speed:0, fin:false, finTime:0,
+    strokes:0, nextStroke:0, laneX:0, skill:1, intF:1};
 }
-const player=makeSwimmer(0x0d3a4f,0xffd23f,0xe8b48c);
-const ai1=makeSwimmer(0x7a1522,0xff5a4e,0xc98d63);
-const ai2=makeSwimmer(0x12356b,0x4f9dff,0xf0c9a8);
-ai1.laneX=-3; ai2.laneX=3; ai1.name='РЕКС'; ai2.name='МАКС';
-ai1.skill=1.0;  ai1.intF=1.0;
-ai2.skill=.95;  ai2.intF=1.06;
-const swimmers=[player,ai1,ai2];
+
+const player=makeSwimmer(0x0d3a4f, 0xffd23f, 0xe8b48c);
+const ai1=makeSwimmer(0x7a1522, 0xff5a4e, 0xc98d63);
+const ai2=makeSwimmer(0x12356b, 0x4f9dff, 0xf0c9a8);
+ai1.laneX=-3; ai2.laneX=3;
+ai1.name='РЕКС'; ai2.name='МАКС';
+ai1.skill=1.0; ai1.intF=1.0;
+ai2.skill=.95; ai2.intF=1.06;
+const swimmers=[player, ai1, ai2];
 swimmers.forEach(s=>{s.root.position.set(s.laneX,0,.4); scene.add(s.root);});
 
 const PMAX=600;
@@ -484,23 +424,23 @@ const pGeo=new THREE.BufferGeometry();
 const pPos=new Float32Array(PMAX*3), pCol=new Float32Array(PMAX*3),
       pVel=new Float32Array(PMAX*3), pLife=new Float32Array(PMAX), pMax=new Float32Array(PMAX);
 pPos.fill(-999);
-pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
-pGeo.setAttribute('color',new THREE.BufferAttribute(pCol,3));
-const points=new THREE.Points(pGeo,new THREE.PointsMaterial({size:.34,map:dotTex,
-  transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true}));
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
+pGeo.setAttribute('color', new THREE.BufferAttribute(pCol,3));
+const points=new THREE.Points(pGeo, new THREE.PointsMaterial({size:.34, map:dotTex,
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, vertexColors:true}));
 points.frustumCulled=false; points.renderOrder=11; scene.add(points);
 let pCur=0;
 function spawnP(x,y,z,vx,vy,vz,life,br){
   const i=pCur++%PMAX, i3=i*3;
-  pPos[i3]=x;pPos[i3+1]=y;pPos[i3+2]=z;
-  pVel[i3]=vx;pVel[i3+1]=vy;pVel[i3+2]=vz;
+  pPos[i3]=x; pPos[i3+1]=y; pPos[i3+2]=z;
+  pVel[i3]=vx; pVel[i3+1]=vy; pVel[i3+2]=vz;
   pLife[i]=pMax[i]=life;
-  pCol[i3]=.75*br;pCol[i3+1]=.95*br;pCol[i3+2]=1*br;
+  pCol[i3]=.75*br; pCol[i3+1]=.95*br; pCol[i3+2]=1*br;
 }
 function splash(x,z,n,pow){
   for(let i=0;i<n;i++){
     const a=Math.random()*Math.PI*2, sp=(.5+Math.random())*pow;
-    spawnP(x+(Math.random()-.5)*.3,.05,z+(Math.random()-.5)*.3,
+    spawnP(x+(Math.random()-.5)*.3, .05, z+(Math.random()-.5)*.3,
       Math.cos(a)*sp*.7, (1.3+Math.random()*2.3)*pow*.75, Math.sin(a)*sp*.7-.6,
       .45+Math.random()*.4, .8+Math.random()*.4);
   }
@@ -508,28 +448,28 @@ function splash(x,z,n,pow){
 const rings=[];
 for(let i=0;i<10;i++){
   const r=new THREE.Mesh(new THREE.RingGeometry(.75,.9,40),
-    new THREE.MeshBasicMaterial({color:0xdffcff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+    new THREE.MeshBasicMaterial({color:0xdffcff, transparent:true, opacity:0, side:THREE.DoubleSide, depthWrite:false}));
   r.rotation.x=-Math.PI/2; r.position.y=.04; r.renderOrder=11; r.visible=false;
-  scene.add(r); rings.push({m:r,life:0});
+  scene.add(r); rings.push({m:r, life:0});
 }
 function ring(x,z){
   const r=rings.find(r=>r.life<=0)||rings[0];
   r.life=1; r.m.visible=true; r.m.position.set(x,.04,z); r.m.scale.setScalar(.5); r.m.material.opacity=.55;
 }
 
-/* ================= ЗВУК + ОЗВУЧКА СЛОВ ================= */
+// ===== SOUND =====
 let AC=null, muted=false, noiseBuf=null;
 function ac(){ if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();
-    noiseBuf=AC.createBuffer(1,AC.sampleRate*.3,AC.sampleRate);
+    noiseBuf=AC.createBuffer(1, AC.sampleRate*.3, AC.sampleRate);
     const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
-  if(AC.state==='suspended')AC.resume(); return AC;}
-function splashSnd(){ if(muted)return; const c=ac(),t=c.currentTime;
+  if(AC.state==='suspended') AC.resume(); return AC;}
+function splashSnd(){ if(muted)return; const c=ac(), t=c.currentTime;
   const s=c.createBufferSource(); s.buffer=noiseBuf;
   const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=650+Math.random()*750; f.Q.value=.9;
   const g=c.createGain(); g.gain.setValueAtTime(.45,t); g.gain.exponentialRampToValueAtTime(.01,t+.22);
   s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); s.stop(t+.28);}
-function beep(freq,dur=.12,delay=0,vol=.22){ if(muted)return; const c=ac(),t=c.currentTime+delay;
-  const o=c.createOscillator(),g=c.createGain(); o.type='square'; o.frequency.value=freq;
+function beep(freq, dur=.12, delay=0, vol=.22){ if(muted)return; const c=ac(), t=c.currentTime+delay;
+  const o=c.createOscillator(), g=c.createGain(); o.type='square'; o.frequency.value=freq;
   g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.01,t+dur);
   o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur);}
 
@@ -538,60 +478,46 @@ if('speechSynthesis' in window){
   const pick=()=>{ruVoice=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().indexOf('ru')===0)||null;};
   pick(); speechSynthesis.onvoiceschanged=pick;
 }
-function speak(text,rate=1,pitch=1){
-  if(muted||!('speechSynthesis' in window))return;
-  try{
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(text);
-    u.lang='ru-RU'; if(ruVoice)u.voice=ruVoice;
-    u.rate=rate; u.pitch=pitch; u.volume=1;
-    speechSynthesis.speak(u);
-  }catch(e){}
+function speak(text, rate=1, pitch=1){
+  if(muted||!('speechSynthesis' in window)) return;
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);
+    u.lang='ru-RU'; if(ruVoice) u.voice=ruVoice; u.rate=rate; u.pitch=pitch; u.volume=1;
+    speechSynthesis.speak(u); }catch(e){}
 }
-function stopSpeak(){ if('speechSynthesis' in window)try{speechSynthesis.cancel();}catch(e){} }
+function stopSpeak(){ if('speechSynthesis' in window) try{speechSynthesis.cancel();}catch(e){} }
 
-document.getElementById('sndBtn').addEventListener('pointerdown',e=>{
+document.getElementById('sndBtn').addEventListener('pointerdown', e=>{
   e.stopPropagation(); muted=!muted; e.target.textContent=muted?'🔇':'🔊';
-  if(muted)stopSpeak(); else ac();
+  if(muted) stopSpeak(); else ac();
 });
 
 const $=id=>document.getElementById(id);
-const hud=$('hud'),timeEl=$('time'),speedEl=$('speed'),sbarI=$('sbar').firstElementChild,
-  rateEl=$('rate'),posEl=$('pos'),hintEl=$('hint'),cdTxt=$('cdTxt'),
-  menuOvl=$('menu'),finOvl=$('finish'),
-  fRows=$('fRows'),fPlace=$('fPlace'),ffTxt=$('ffTxt');
-function fmt(t){const m=Math.floor(t/60),s=Math.floor(t%60),h=Math.floor((t*100)%100);
+const hud=$('hud'), timeEl=$('time'), speedEl=$('speed'), sbarI=$('sbar').firstElementChild,
+  rateEl=$('rate'), posEl=$('pos'), hintEl=$('hint'), cdTxt=$('cdTxt'),
+  menuOvl=$('menu'), finOvl=$('finish'), fRows=$('fRows'), fPlace=$('fPlace'), ffTxt=$('ffTxt');
+function fmt(t){const m=Math.floor(t/60), s=Math.floor(t%60), h=Math.floor((t*100)%100);
   return m+':'+String(s).padStart(2,'0')+'.'+String(h).padStart(2,'0');}
 
-/* ---------- копирование номера ---------- */
 const copyBtn=$('copyBtn');
 const phoneRaw='89202275676';
-copyBtn.addEventListener('click',async e=>{
+copyBtn.addEventListener('click', async e=>{
   e.stopPropagation();
   try{
-    if(navigator.clipboard&&window.isSecureContext){
-      await navigator.clipboard.writeText(phoneRaw);
-    } else {
-      const ta=document.createElement('textarea');
-      ta.value=phoneRaw; ta.style.position='fixed'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); document.body.removeChild(ta);
-    }
-    copyBtn.textContent='✅ Скопировано!';
-    copyBtn.classList.add('ok');
-    setTimeout(()=>{copyBtn.textContent='📋 Копировать номер';copyBtn.classList.remove('ok');},2200);
-  }catch(err){
-    copyBtn.textContent='⚠ Скопируйте вручную';
-    setTimeout(()=>{copyBtn.textContent='📋 Копировать номер';},2500);
-  }
+    if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(phoneRaw);
+    else {const ta=document.createElement('textarea'); ta.value=phoneRaw; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);}
+    copyBtn.textContent='✅ Скопировано!'; copyBtn.classList.add('ok');
+    setTimeout(()=>{copyBtn.textContent='📋 Копировать номер'; copyBtn.classList.remove('ok');}, 2200);
+  }catch(err){ copyBtn.textContent='⚠ Скопируйте вручную';
+    setTimeout(()=>{copyBtn.textContent='📋 Копировать номер';}, 2500);}
 });
 
 function updateDiffUI(){
-  document.querySelectorAll('.dBtn').forEach(b=>b.classList.toggle('sel',b.dataset.d===diff));
+  document.querySelectorAll('.dBtn').forEach(b=>b.classList.toggle('sel', b.dataset.d===diff));
   $('boostPct').textContent='+'+Math.round((aiMul()-1)*100)+'%';
 }
 document.querySelectorAll('.dBtn').forEach(b=>b.addEventListener('click',()=>{
-  diff=b.dataset.d; localStorage.setItem('swim100_diff',diff); updateDiffUI();
+  diff=b.dataset.d; localStorage.setItem('swim100_diff', diff); updateDiffUI();
 }));
 updateDiffUI();
 
@@ -601,12 +527,7 @@ function resultsData(){
     {name:ai1.name, c:'#ff5a4e', t:ai1.fin?ai1.finTime:-1, z:ai1.root.position.z, speakName:ai1.name},
     {name:ai2.name, c:'#4f9dff', t:ai2.fin?ai2.finTime:-1, z:ai2.root.position.z, speakName:ai2.name},
   ];
-  list.sort((a,b)=>{
-    const af=a.t>=0, bf=b.t>=0;
-    if(af&&bf)return a.t-b.t;
-    if(af)return -1; if(bf)return 1;
-    return b.z-a.z;
-  });
+  list.sort((a,b)=>{const af=a.t>=0, bf=b.t>=0; if(af&&bf)return a.t-b.t; if(af)return -1; if(bf)return 1; return b.z-a.z;});
   return list;
 }
 function renderResults(){
@@ -621,55 +542,50 @@ function renderResults(){
   $('fWinner').textContent=w.t>=0?('🏆 Победитель: '+w.name):'🏆 Победитель: …';
 }
 
-function doStroke(s,isPlayer,imp){
-  s.targetPhase -= Math.PI; // меняем направление вращения рук
+function doStroke(s, isPlayer, imp){
+  s.targetPhase -= Math.PI;
   s.strokes++;
-  if(imp===undefined)imp=Math.max(.3,IMP*(1.05-s.speed/8.5));
-  s.speed=Math.min(MAXV,s.speed+imp);
+  if(imp===undefined) imp=Math.max(.3, IMP*(1.05-s.speed/8.5));
+  s.speed=Math.min(MAXV, s.speed+imp);
   const side=(s.strokes%2?1:-1), px=s.root.position.x+side*.55, pz=s.root.position.z+.6;
-  if(isPlayer){
-    splash(px,pz,12,1); ring(px,pz); splashSnd();
+  if(isPlayer){ splash(px,pz,12,1); ring(px,pz); splashSnd();
     strokeTimes.push(performance.now());
     hintEl.classList.remove('beat'); void hintEl.offsetWidth; hintEl.classList.add('beat');
   } else splash(px,pz,6,.6);
 }
 const cdTimers=[];
-function cdShow(txt){cdTxt.textContent=txt;cdTxt.classList.remove('pop');void cdTxt.offsetWidth;cdTxt.classList.add('pop');}
+function cdShow(txt){cdTxt.textContent=txt; cdTxt.classList.remove('pop'); void cdTxt.offsetWidth; cdTxt.classList.add('pop');}
 function startRace(){
-  for(let i=0;i<4;i++)clearTimeout(cdTimers[i]);
+  for(let i=0;i<4;i++) clearTimeout(cdTimers[i]);
   stopSpeak();
-  swimmers.forEach(s=>{
-    s.root.position.set(s.laneX,0,.4); s.speed=0; s.phase=s.targetPhase=.45;
-    s.fin=false; s.finTime=0; s.strokes=0;
-    if(s!==player)s.nextStroke=.15+Math.random()*.15;
-  });
+  swimmers.forEach(s=>{s.root.position.set(s.laneX,0,.4); s.speed=0; s.phase=s.targetPhase=.45;
+    s.fin=false; s.finTime=0; s.strokes=0; if(s!==player) s.nextStroke=.15+Math.random()*.15;});
   strokeTimes=[]; raceTime=0; state='count'; resultsShown=false;
   menuOvl.classList.add('hide'); finOvl.classList.add('hide'); hud.classList.add('on');
   updateDiffUI();
   cdShow('НА СТАРТ'); beep(620,.1); speak('На старт!',.95);
-  cdTimers[0]=setTimeout(()=>{cdShow('ВНИМАНИЕ'); beep(620,.1); speak('Внимание',.9);},950);
+  cdTimers[0]=setTimeout(()=>{cdShow('ВНИМАНИЕ'); beep(620,.1); speak('Внимание',.9);}, 950);
   cdTimers[1]=setTimeout(()=>{
     cdShow('МАРШ!'); beep(1240,.35,0,.3); speak('Марш!',1.15,1.25);
     state='race';
-    swimmers.forEach(s=>{s.speed=2.3; splash(s.root.position.x,s.root.position.z-1,14,1.1);});
-  },1900);
-  cdTimers[2]=setTimeout(()=>cdTxt.classList.remove('pop'),2700);
+    swimmers.forEach(s=>{s.speed=2.3; splash(s.root.position.x, s.root.position.z-1,14,1.1);});
+  }, 1900);
+  cdTimers[2]=setTimeout(()=>cdTxt.classList.remove('pop'), 2700);
 }
 function livePos(){return 1+((ai1.root.position.z>player.root.position.z)+(ai2.root.position.z>player.root.position.z));}
 function finishRace(){
-  state='fin'; player.fin=true; player.finTime=raceTime;
-  player.speed=0;
-  races++; localStorage.setItem('swim100_races',String(races));
+  state='fin'; player.fin=true; player.finTime=raceTime; player.speed=0;
+  races++; localStorage.setItem('swim100_races', String(races));
   ffTxt.classList.remove('pop'); void ffTxt.offsetWidth; ffTxt.classList.add('pop');
-  beep(523,.12);beep(659,.12,.13);beep(784,.28,.26);
+  beep(523,.12); beep(659,.12,.13); beep(784,.28,.26);
   speak('Финиш!',1.05,1.1);
-  splash(player.root.position.x,player.root.position.z,22,1.3);
+  splash(player.root.position.x, player.root.position.z,22,1.3);
   cdTimers[3]=setTimeout(()=>{
     $('fTitle').textContent='ИГРА ОКОНЧЕНА';
     $('fTime').textContent=fmt(player.finTime);
     const best=parseFloat(localStorage.getItem('swim100_best')||'0');
     const bEl=$('fBest');
-    if(!best||player.finTime<best){localStorage.setItem('swim100_best',player.finTime);
+    if(!best||player.finTime<best){localStorage.setItem('swim100_best', player.finTime);
       bEl.textContent='🎉 НОВЫЙ РЕКОРД!'; bEl.className='rec';}
     else{bEl.textContent='Рекорд: '+fmt(best); bEl.className='';}
     $('fStats').textContent='Сложность: '+DIFFS[diff].name+' · гребков: '+player.strokes;
@@ -682,129 +598,70 @@ function finishRace(){
     const w=list[0];
     const winSp=(w.you)?'Победил ты!':'Победил '+w.speakName+'.';
     speak('Игра окончена. '+placeSp+' '+winSp,1,1);
-  },800);
+  }, 800);
 }
 function toMenu(){
-  state='menu';
-  stopSpeak();
-  finOvl.classList.add('hide');
-  menuOvl.classList.remove('hide');
-  hud.classList.remove('on');
-  updateDiffUI();
+  state='menu'; stopSpeak(); finOvl.classList.add('hide'); menuOvl.classList.remove('hide'); hud.classList.remove('on'); updateDiffUI();
 }
 
-function input(){
-  ac();
-  if(state==='race'&&!player.fin)doStroke(player,true);
-}
-addEventListener('keydown',e=>{
-  if(e.code==='Space'){e.preventDefault(); if(!e.repeat){
-    if(state==='menu')startRace(); else if(state==='race')input();}}
-  if(e.code==='Enter'&&state==='menu')startRace();
+function input(){ ac(); if(state==='race'&&!player.fin) doStroke(player,true); }
+addEventListener('keydown', e=>{
+  if(e.code==='Space'){e.preventDefault(); if(!e.repeat){ if(state==='menu') startRace(); else if(state==='race') input();}}
+  if(e.code==='Enter'&&state==='menu') startRace();
 });
-addEventListener('pointerdown',e=>{
-  if(e.target.closest('button')||e.target.closest('a'))return;
-  ac();
-  if(state==='race'&&!player.fin)doStroke(player,true);
+addEventListener('pointerdown', e=>{
+  if(e.target.closest('button')||e.target.closest('a')) return;
+  ac(); if(state==='race'&&!player.fin) doStroke(player,true);
 });
-$('startBtn').addEventListener('click',()=>{ac();startRace();});
-$('menuBtn').addEventListener('click',()=>{ac();toMenu();});
+$('startBtn').addEventListener('click', ()=>{ac(); startRace();});
+$('menuBtn').addEventListener('click', ()=>{ac(); toMenu();});
 
-// ===== УПРАВЛЕНИЕ КАМЕРОЙ (МЫШЬ) =====
+// ===== CAMERA EVENTS =====
 const canvas = renderer.domElement;
 const camHint = document.getElementById('camHint');
 
-canvas.addEventListener('mousedown', (e) => {
-  if (state === 'menu') return;
-  if (e.button === 0) {
-    isDragging = true;
-    prevMouseX = e.clientX;
-    prevMouseY = e.clientY;
-    canvas.style.cursor = 'grabbing';
-    camHint.classList.remove('show');
-  }
+canvas.addEventListener('mousedown', e=>{
+  if(state==='menu') return;
+  if(e.button===0){isDragging=true; prevMouseX=e.clientX; prevMouseY=e.clientY; canvas.style.cursor='grabbing'; camHint.classList.remove('show');}
 });
-
-window.addEventListener('mousemove', (e) => {
-  if (!isDragging) return;
-  const dx = e.clientX - prevMouseX;
-  const dy = e.clientY - prevMouseY;
-  prevMouseX = e.clientX;
-  prevMouseY = e.clientY;
-  
-  camTheta -= dx * 0.008;
-  camPhi = Math.max(camMinPhi, Math.min(camMaxPhi, camPhi + dy * 0.008));
-  updateCameraPosition();
+window.addEventListener('mousemove', e=>{
+  if(!isDragging) return;
+  const dx=e.clientX-prevMouseX, dy=e.clientY-prevMouseY;
+  prevMouseX=e.clientX; prevMouseY=e.clientY;
+  camTheta-=dx*0.008; camPhi=Math.max(camMinPhi, Math.min(camMaxPhi, camPhi+dy*0.008)); updateCameraPosition();
 });
+window.addEventListener('mouseup', ()=>{if(isDragging){isDragging=false; canvas.style.cursor='default';}});
 
-window.addEventListener('mouseup', () => {
-  if (isDragging) {
-    isDragging = false;
-    canvas.style.cursor = 'default';
-  }
-});
-
-// ===== УПРАВЛЕНИЕ КАМЕРОЙ (СЕНСОР) =====
-canvas.addEventListener('touchstart', (e) => {
-  if (state === 'menu') return;
-  const touch = e.touches[0];
-  if (touch) {
-    isTouchDragging = true;
-    prevTouchX = touch.clientX;
-    prevTouchY = touch.clientY;
-    camHint.classList.remove('show');
-  }
-}, { passive: true });
-
-canvas.addEventListener('touchmove', (e) => {
-  if (!isTouchDragging || e.touches.length !== 1) return;
+canvas.addEventListener('touchstart', e=>{
+  if(state==='menu') return;
+  const touch=e.touches[0]; if(touch){isTouchDragging=true; prevTouchX=touch.clientX; prevTouchY=touch.clientY; camHint.classList.remove('show');}
+}, {passive:true});
+canvas.addEventListener('touchmove', e=>{
+  if(!isTouchDragging||e.touches.length!==1) return;
   e.preventDefault();
-  const touch = e.touches[0];
-  const dx = touch.clientX - prevTouchX;
-  const dy = touch.clientY - prevTouchY;
-  prevTouchX = touch.clientX;
-  prevTouchY = touch.clientY;
-  
-  camTheta -= dx * 0.008;
-  camPhi = Math.max(camMinPhi, Math.min(camMaxPhi, camPhi + dy * 0.008));
-  updateCameraPosition();
-}, { passive: false });
+  const touch=e.touches[0]; const dx=touch.clientX-prevTouchX, dy=touch.clientY-prevTouchY;
+  prevTouchX=touch.clientX; prevTouchY=touch.clientY;
+  camTheta-=dx*0.008; camPhi=Math.max(camMinPhi, Math.min(camMaxPhi, camPhi+dy*0.008)); updateCameraPosition();
+}, {passive:false});
+canvas.addEventListener('touchend', ()=>{isTouchDragging=false;}, {passive:true});
 
-canvas.addEventListener('touchend', () => {
-  isTouchDragging = false;
-}, { passive: true });
+canvas.addEventListener('wheel', e=>{
+  if(state==='menu') return;
+  e.preventDefault(); camRadius=Math.max(camMinRadius, Math.min(camMaxRadius, camRadius+e.deltaY*0.02)); updateCameraPosition();
+}, {passive:false});
 
-// ===== КОЛЁСИКО МЫШИ =====
-canvas.addEventListener('wheel', (e) => {
-  if (state === 'menu') return;
-  e.preventDefault();
-  camRadius = Math.max(camMinRadius, Math.min(camMaxRadius, camRadius + e.deltaY * 0.02));
-  updateCameraPosition();
-}, { passive: false });
-
-// Показываем подсказку при старте игры
-let camHintTimer = null;
-function showCamHint() {
-  camHint.classList.add('show');
-  clearTimeout(camHintTimer);
-  camHintTimer = setTimeout(() => {
-    camHint.classList.remove('show');
-  }, 4000);
-}
-
-// Показываем подсказку при переходе в игру
-const origStartRace = startRace;
-startRace = function() {
-  origStartRace.call(this);
-  setTimeout(showCamHint, 3000);
-};
+let camHintTimer=null;
+function showCamHint(){ camHint.classList.add('show'); clearTimeout(camHintTimer);
+  camHintTimer=setTimeout(()=>{camHint.classList.remove('show');}, 4000);}
+const origStartRace=startRace;
+startRace=function(){ origStartRace.call(this); setTimeout(showCamHint, 3000);};
 
 const clock=new THREE.Clock();
 const camPos=new THREE.Vector3();
 function tick(){
   requestAnimationFrame(tick);
-  const dt=Math.min(clock.getDelta(),.05); T+=dt;
-  if(state==='race')raceTime+=dt;
+  const dt=Math.min(clock.getDelta(), .05); T+=dt;
+  if(state==='race') raceTime+=dt;
 
   for(let i=0;i<wPos.count;i++){
     const x=wPos.getX(i), y=wPos.getY(i);
@@ -819,22 +676,21 @@ function tick(){
         const imp=D.imp*s.skill*(0.92+Math.random()*.16);
         doStroke(s,false,imp);
         const lead=s.root.position.z-player.root.position.z;
-        const adj=Math.max(-120,Math.min(170,lead*D.rubber));
-        s.nextStroke=raceTime+Math.max(.3,(D.int*s.intF)/mul+adj/1000+Math.random()*.06);
+        const adj=Math.max(-120, Math.min(170, lead*D.rubber));
+        s.nextStroke=raceTime+Math.max(.3, (D.int*s.intF)/mul+adj/1000+Math.random()*.06);
       }
     }
-    if(s===player&&state==='race'&&!s.fin&&s.root.position.z>=RACE)finishRace();
-    if(s!==player&&!s.fin&&s.root.position.z>=RACE){s.fin=true;s.finTime=raceTime;}
+    if(s===player&&state==='race'&&!s.fin&&s.root.position.z>=RACE) finishRace();
+    if(s!==player&&!s.fin&&s.root.position.z>=RACE){s.fin=true; s.finTime=raceTime;}
 
     const frozen=s.fin;
-    s.speed-=s.speed*DRAG*dt*(frozen?4:1); if(s.speed<0)s.speed=0;
-    if(s.root.position.z<100.15)s.root.position.z+=s.speed*dt; else s.root.position.z=100.15;
+    s.speed-=s.speed*DRAG*dt*(frozen?4:1); if(s.speed<0) s.speed=0;
+    if(s.root.position.z<100.15) s.root.position.z+=s.speed*dt; else s.root.position.z=100.15;
 
     if(!frozen){
-      s.phase+=(s.targetPhase-s.phase)*Math.min(1,dt*9);
-      // ПРАВИЛЬНОЕ ВРАЩЕНИЕ РУК: левая рука идёт вперёд, правая назад (как при плавании кролем)
-      s.armL.rotation.x = -s.phase;  // левая рука движется в противоположную сторону
-      s.armR.rotation.x = -(s.phase + Math.PI);  // правая рука со сдвигом на пол-оборота
+      s.phase+=(s.targetPhase-s.phase)*Math.min(1, dt*9);
+      s.armL.rotation.x = -s.phase;
+      s.armR.rotation.x = -(s.phase + Math.PI);
       s.body.rotation.z=Math.sin(s.phase)*.22;
       s.head.rotation.y=Math.sin(s.phase)*.5;
       s.root.rotation.x=.006*s.speed;
@@ -843,18 +699,18 @@ function tick(){
       s.kickT+=dt*(3+s.speed*2.4);
       s.legL.rotation.x=Math.sin(s.kickT)*.45;
       s.legR.rotation.x=-Math.sin(s.kickT)*.45;
-      s.blink-=dt; if(s.blink<0)s.blink=2+Math.random()*3;
+      s.blink-=dt; if(s.blink<0) s.blink=2+Math.random()*3;
       const bl=s.blink<.12?.15:1;
-      s.eyes.forEach(e=>{e.scale.y+=(bl-e.scale.y)*Math.min(1,dt*25);});
+      s.eyes.forEach(e=>{e.scale.y+=(bl-e.scale.y)*Math.min(1, dt*25);});
       if(s.speed>.6){
         s._wake=(s._wake||0)+dt;
         if(s._wake>.07){s._wake=0;
-          spawnP(s.root.position.x+(Math.random()-.5)*.5,.03,s.root.position.z-1.1,
-            (Math.random()-.5)*.5,.35+Math.random()*.3,-s.speed*.25,.6+Math.random()*.3,.45);}
+          spawnP(s.root.position.x+(Math.random()-.5)*.5, .03, s.root.position.z-1.1,
+            (Math.random()-.5)*.5, .35+Math.random()*.3, -s.speed*.25, .6+Math.random()*.3, .45);}
       }
     } else {
       s.root.position.y*=Math.max(0,1-dt*4);
-      s.root.position.x+=(s.laneX-s.root.position.x)*Math.min(1,dt*3);
+      s.root.position.x+=(s.laneX-s.root.position.x)*Math.min(1, dt*3);
       s.head.rotation.y*=Math.max(0,1-dt*3);
     }
   });
@@ -862,67 +718,56 @@ function tick(){
   for(let i=0;i<PMAX;i++){
     if(pLife[i]>0){
       pLife[i]-=dt;
-      if(pLife[i]<=0){pPos[i*3+1]=-999;continue;}
+      if(pLife[i]<=0){pPos[i*3+1]=-999; continue;}
       const i3=i*3;
       pVel[i3+1]-=7*dt;
       pPos[i3]+=pVel[i3]*dt; pPos[i3+1]+=pVel[i3+1]*dt; pPos[i3+2]+=pVel[i3+2]*dt;
-      if(pPos[i3+1]<.02&&pVel[i3+1]<0){pPos[i3+1]=.02;pVel[i3+1]*=-.3;}
+      if(pPos[i3+1]<.02&&pVel[i3+1]<0){pPos[i3+1]=.02; pVel[i3+1]*=-.3;}
       const f=pLife[i]/pMax[i];
       pCol[i3]*=f>.9?1:f/.9; pCol[i3+1]*=f>.9?1:f/.9; pCol[i3+2]*=f>.9?1:f/.9;
     }
   }
   pGeo.attributes.position.needsUpdate=true; pGeo.attributes.color.needsUpdate=true;
   rings.forEach(r=>{ if(r.life>0){r.life-=dt;
-    r.m.scale.setScalar(r.m.scale.x+dt*2.4); r.m.material.opacity=Math.max(0,r.life*.55);
-    if(r.life<=0)r.m.visible=false;}});
+    r.m.scale.setScalar(r.m.scale.x+dt*2.4); r.m.material.opacity=Math.max(0, r.life*.55);
+    if(r.life<=0) r.m.visible=false;}});
 
-  // Камера следует за игроком во время гонки, но с возможностью вращения
   if(state==='menu'){
     orbitA+=dt*.14;
-    const menuTheta = orbitA;
-    const menuRadius = 17;
-    const menuPhi = 0.35;
-    const menuTargetZ = 50;
-    camPos.set(
-      menuRadius * Math.sin(menuTheta) * Math.cos(menuPhi),
-      menuRadius * Math.sin(menuPhi),
-      menuRadius * Math.cos(menuTheta) * Math.cos(menuPhi) + menuTargetZ
-    );
+    const menuTheta=orbitA, menuRadius=17, menuPhi=0.35, menuTargetZ=50;
+    camPos.set(menuRadius*Math.sin(menuTheta)*Math.cos(menuPhi),
+      menuRadius*Math.sin(menuPhi),
+      menuRadius*Math.cos(menuTheta)*Math.cos(menuPhi)+menuTargetZ);
     camera.position.lerp(camPos, Math.min(1, dt*2));
     camera.lookAt(camTarget);
   } else {
-    const pz = Math.min(player.root.position.z, 100.15);
-    camTarget.z = pz + 0.5;
-    camTarget.x = player.root.position.x * 0.3;
+    const pz=Math.min(player.root.position.z, 100.15);
+    camTarget.z=pz+0.5; camTarget.x=player.root.position.x*0.3;
     updateCameraPosition();
   }
-  
-  sun.position.set(player.root.position.x + 16, 34, player.root.position.z - 18);
+
+  sun.position.set(player.root.position.x+16, 34, player.root.position.z-18);
   sun.target.position.set(player.root.position.x, 0, player.root.position.z);
 
-  if(state==='fin'&&resultsShown&&(!ai1.fin||!ai2.fin)){
-    resTimer+=dt;
-    if(resTimer>.2){resTimer=0;renderResults();}
-  }
+  if(state==='fin'&&resultsShown&&(!ai1.fin||!ai2.fin)){resTimer+=dt; if(resTimer>.2){resTimer=0; renderResults();}}
 
   if(state==='race'||state==='fin'){
     timeEl.textContent=fmt(player.fin?player.finTime:raceTime);
     speedEl.textContent=player.speed.toFixed(1).replace('.',',');
-    sbarI.style.width=Math.min(100,player.speed/MAXV*100)+'%';
+    sbarI.style.width=Math.min(100, player.speed/MAXV*100)+'%';
     const now=performance.now(); strokeTimes=strokeTimes.filter(t=>now-t<2500);
     rateEl.textContent=Math.round(strokeTimes.length/2.5*60);
     posEl.textContent=(player.fin?resultsData().findIndex(r=>r.you)+1:livePos())+'/3';
   }
-  renderer.render(scene,camera);
+  renderer.render(scene, camera);
 }
 tick();
 
-addEventListener('resize',()=>{
+addEventListener('resize', ()=>{
   camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth,innerHeight);
+  renderer.setSize(innerWidth, innerHeight);
 });
 
-// Инициализация камеры
 updateCameraPosition();
 </script>
 </body>
