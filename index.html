@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>ЗАПЛЫВ·100 — 3D плавание</title>
-<link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏊</text></svg>">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="shortcut icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -14,8 +15,8 @@ html,body{height:100%;overflow:hidden;background:#0a2a3a;touch-action:none;font-
 canvas{display:block;position:fixed;inset:0}
 #vig{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(3,20,30,.38) 100%)}
 #credit{position:fixed;right:10px;bottom:8px;z-index:6;pointer-events:none;font-size:11px;letter-spacing:.08em;font-weight:500;color:rgba(240,251,253,.85);text-shadow:0 1px 3px rgba(3,22,33,.85)}
-#logo{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:6;width:58px;height:58px;border-radius:14px;pointer-events:none;background:rgba(4,22,33,.55);box-shadow:0 4px 16px rgba(0,10,16,.55),0 0 0 2px rgba(120,220,235,.4)}
-@media(max-width:640px){#logo{width:46px;height:46px;top:8px;border-radius:11px}}
+#logo{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:6;width:58px;height:58px;border-radius:14px;pointer-events:none;background:rgba(4,22,33,.55);box-shadow:0 4px 16px rgba(0,10,16,.55),0 0 0 2px rgba(120,220,235,.4);object-fit:contain;padding:6px}
+@media(max-width:640px){#logo{width:46px;height:46px;top:8px;border-radius:11px;padding:4px}}
 #hud{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .6s}
 #hud.on{opacity:1}
 .chip{background:linear-gradient(180deg,rgba(7,36,52,.92),rgba(4,22,33,.86));border:1px solid rgba(120,220,235,.25);border-left:4px solid var(--aqua);padding:8px 14px;transform:skewX(-8deg);box-shadow:0 4px 14px rgba(0,10,16,.4)}
@@ -104,7 +105,7 @@ button:active{transform:skewX(-8deg) translateY(3px);box-shadow:0 2px 0 #b98f14}
 <body>
 <div id="vig"></div>
 <div id="credit">🏊 ЗАПЛЫВ·100 — HTML5 3D ИГРА</div>
-<div id="logo">🏊</div>
+<img id="logo" src="favicon.ico" alt="" onerror="this.style.display='none'">
 
 <div id="hud">
   <div id="topbar">
@@ -171,7 +172,7 @@ button:active{transform:skewX(-8deg) translateY(3px);box-shadow:0 2px 0 #b98f14}
 <button id="sndBtn">🔊</button>
 <div id="camHint">🔄 ПЕРЕТАЩИТЕ ДЛЯ ВРАЩЕНИЯ КАМЕРЫ</div>
 
-<!-- ===== ИЗМЕНЁННАЯ ССЫЛКА НА THREE.JS (jsdelivr) ===== -->
+<!-- Three.js с jsdelivr (надёжный CDN) -->
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 
 <script>
